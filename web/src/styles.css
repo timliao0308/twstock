@@ -1,0 +1,650 @@
+:root {
+  --bg: #0f1115;
+  --panel: #181b22;
+  --panel-2: #20242d;
+  --border: #2a2f3a;
+  --text: #e6e8eb;
+  --muted: #8a93a4;
+  --accent: #5aa9ff;
+  --good: #2ecc71;
+  --bad: #ff5c5c;
+  --warn: #f0b429;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 20px 60px;
+}
+
+.nav {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 12px 0 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 20;
+}
+
+.nav .brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-right: 6px;
+}
+.nav .brand-prefix {
+  color: var(--muted);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+}
+.nav .brand-name {
+  background: linear-gradient(135deg, #5aa9ff 0%, #a78bfa 50%, #f0b429 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.8px;
+}
+
+.nav a {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nav a.active { color: var(--text); }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+
+th, td {
+  padding: 8px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; }
+
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--panel-2); }
+
+.signal-row { background: rgba(240, 180, 41, 0.07); }
+.signal-row:hover { background: rgba(240, 180, 41, 0.14); }
+
+.group-header { background: var(--panel-2); }
+.group-header:hover { filter: brightness(1.15); }
+.group-header td { font-size: 12px; padding: 6px 10px; }
+
+.flag-y { color: var(--good); }
+.flag-n { color: var(--bad); }
+.flag-na { color: var(--muted); }
+
+.up { color: var(--good); }
+.down { color: var(--bad); }
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.threshold-groups {
+  display: grid;
+  gap: 16px;
+}
+.threshold-group-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  border-left: 3px solid var(--accent);
+  padding-left: 8px;
+}
+
+.control label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.control input[type="number"],
+.control input[type="text"] {
+  width: 100%;
+  padding: 6px 8px;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
+}
+
+.control input[type="range"] { width: 100%; }
+
+.select {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  min-width: 180px;
+}
+.select:hover { border-color: #3a414f; }
+.select:focus { outline: none; border-color: var(--accent); }
+
+button {
+  padding: 6px 14px;
+  font: inherit;
+  background: var(--accent);
+  color: #06121f;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+button:hover { filter: brightness(1.1); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+button.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+button.danger { background: var(--bad); color: white; }
+
+.row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.kv {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 18px;
+  font-size: 13px;
+}
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+.tag {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 11px;
+  border-radius: 3px;
+  background: var(--panel-2);
+  color: var(--muted);
+  margin-left: 6px;
+}
+
+.signal-tag { background: var(--warn); color: #1a1408; font-weight: 600; }
+.market-twse { background: #1f3a5f; color: #cfe1ff; margin-left: 0; }
+.market-tpex { background: #3a2f5f; color: #ddd0ff; margin-left: 0; }
+.news-tag { background: var(--warn); color: #1a1408; font-weight: 600; margin-left: 0; }
+/* stock_tags 系統：primary 子產業（peer rank 用，重要）+ Level 3 概念股 */
+.tag-primary {
+  background: #143a5e;
+  color: #b3d4ff;
+  font-weight: 600;
+  border: 1px solid #2d5a8f;
+}
+.tag-concept {
+  background: #2a2f3a;
+  color: #c8c8d8;
+  border: 1px solid #3d4350;
+  font-size: 10px;
+  margin-left: 0;
+}
+
+.th-group th {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--border);
+}
+.th-group .th-group-signal { color: var(--text); }
+.th-group .th-group-result { color: var(--warn); }
+.th-group .th-group-info { color: var(--muted); font-style: italic; }
+table thead tr:not(.th-group) th:nth-child(9),
+table tbody tr:not(.group-header) td:nth-child(9) {
+  border-left: 1px solid var(--border);
+}
+table thead tr:not(.th-group) th:nth-child(12),
+table tbody tr:not(.group-header) td:nth-child(12) {
+  border-left: 1px solid var(--border);
+}
+table thead tr:not(.th-group) th:nth-child(13),
+table tbody tr:not(.group-header) td:nth-child(13) {
+  border-left: 1px solid var(--border);
+  color: var(--muted);
+}
+table tbody tr:not(.group-header) td:nth-child(14) {
+  color: var(--muted);
+}
+
+.inst-cell {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.hint::after { white-space: pre-line; }
+
+.hint {
+  position: relative;
+  cursor: help;
+}
+.hint::after {
+  content: attr(data-hint);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  white-space: pre-wrap;
+  width: max-content;
+  max-width: 280px;
+  padding: 6px 8px;
+  background: #0a0c10;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 10;
+}
+.hint:hover::after,
+.hint:focus::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.log {
+  background: #0a0c10;
+  color: #cbd2dc;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  border-radius: 4px;
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.muted { color: var(--muted); font-size: 12px; }
+
+.watch-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.watch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.watch-chip { cursor: pointer; user-select: none; }
+.watch-chip:hover { border-color: var(--accent); }
+.watch-chip.selected {
+  background: rgba(90, 169, 255, 0.18);
+  border-color: var(--accent);
+  color: var(--text);
+}
+.watch-chip button {
+  background: transparent;
+  color: var(--muted);
+  padding: 0 4px;
+  font-size: 14px;
+  line-height: 1;
+}
+.watch-chip button:hover { color: var(--bad); }
+
+.banner-warn {
+  background: rgba(240, 180, 41, 0.12);
+  border: 1px solid rgba(240, 180, 41, 0.4);
+  color: var(--warn);
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+/* Toast（關注清單移除 undo 等回饋）。bottom-right 堆疊，5s 自動消失。 */
+.toast-stack {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  pointer-events: auto;
+  animation: toast-in 0.18s ease-out;
+  max-width: 360px;
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.toast-msg { flex: 1; }
+.toast-action {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 4px;
+  padding: 2px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.toast-action:hover { background: rgba(90, 169, 255, 0.12); }
+.toast-close {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.toast-close:hover { color: var(--text); }
+
+/* 關注清單已加星 / 移除鈕：金色實心星，hover 轉紅提示「移除」 */
+.wl-star {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 6px;
+  color: var(--warn);
+}
+.wl-star:hover { color: var(--bad); }
+
+/* 關注清單「持有」標記（💼）：name 旁 badge、最後一欄 toggle、個股頁備註 input */
+.wl-held-badge {
+  margin-left: 5px;
+  font-size: 12px;
+  cursor: default;
+}
+.wl-held-toggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 5px;
+  font-size: 14px;
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+.wl-held-toggle:hover { opacity: 0.8; }
+.wl-held-toggle.on { filter: none; opacity: 1; }
+.wl-note-input {
+  margin-left: 10px;
+  background: var(--panel-2, #1d212b);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 400;
+  padding: 3px 8px;
+  width: 220px;
+  vertical-align: middle;
+}
+.wl-note-input::placeholder { color: var(--muted); opacity: 0.7; }
+
+/* ==========================================================================
+   手機版（2026-08）
+   斷點 768px 必須與 src/hooks/useIsMobile.ts 的 MOBILE_BREAKPOINT 一致。
+
+   分兩層：
+   (1) 止血 —— 全站適用。核心是把寬表格關進自己的橫向捲動容器，頁面本身就不會
+       被撐開。原本只有 PortfolioPage 有做這件事，其餘表格直接撐破 body，導致
+       整頁橫移、每個 panel 跟著錯位（使用者回報的「跑版」）。
+   (2) 卡片式 —— 只在四個常用頁（儀表板 / 薦股 / 持股 / 個股）啟用，由
+       useIsMobile() 在 JS 層切換渲染，樣式用 .mcard-* 這組 class。
+   ========================================================================== */
+
+/* (1) 表格橫向捲動容器：包在 <table> 外層即可，桌面無副作用 */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 「排序：」「大類：」這類 label 與它的 <select>：中文可在任兩字之間斷行，窄螢幕上
+   實測會斷成「排」/「序：」兩行，label 也會跟 select 拆散。包成 inline-flex + nowrap
+   讓每組永遠整組換行。 */
+.filter-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.filter-group > .select { min-width: 0; }
+
+/* 漢堡選單按鈕：桌面隱藏 */
+.nav-toggle { display: none; }
+
+/* 桌面：display:contents 讓包裹用的 <span> 對 flex 佈局透明，nav 的 gap 與
+   AuthStatus 的 margin-left:auto 都跟包裝前完全一致（桌面外觀零變動）。
+   手機的 @media 會覆寫成 none / flex 做收合。 */
+.nav-links { display: contents; }
+
+@media (max-width: 768px) {
+  .app {
+    padding: 12px 12px 48px;
+  }
+
+  /* --- 導覽列改漢堡 --- */
+  .nav {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 0 12px;
+    margin-bottom: 14px;
+  }
+  .nav .brand-name { font-size: 19px; }
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+  }
+  /* 收合時：品牌 + 漢堡留在同一行，連結整組收起來 */
+  .nav .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .nav .nav-links.open { display: flex; }
+  .nav .nav-links a {
+    padding: 9px 4px;
+    font-size: 15px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav .nav-links a:last-child { border-bottom: none; }
+  /* 桌面用 margin-left:auto 把登入狀態推到最右；手機換行後那個 auto 會製造空白 */
+  .nav .auth-status { margin-left: 0 !important; width: 100%; }
+
+  /* --- panel / 表格 --- */
+  .panel {
+    padding: 12px 12px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+  }
+  th, td { padding: 7px 6px; }
+  table { font-size: 12px; }
+
+  /* 寫死寬度的元素在窄螢幕一律讓步（各頁 inline style 的 minWidth 220~400px） */
+  .wl-note-input { width: 100%; margin-left: 0; margin-top: 6px; }
+
+  /* 圖表在手機上壓低一點，免得一屏只看得到半張圖。
+     上限 320（原本 260）—— 個股價格圖的內層 div 已指定 height:300，260 的上限會把它
+     裁掉、繪圖高只剩 188px。總經頁那些小圖本來就 <260，不受影響。 */
+  .panel .recharts-responsive-container { max-height: 320px; }
+
+  /* panel 標題常是 inline style 的 display:flex 但沒設 flex-wrap（各頁散落十幾處），
+     這裡統一補 wrap 比逐一改 inline style 可靠 —— inline style 沒設 flex-wrap，
+     所以 CSS 這條會生效。標題內的 badge / 按鈕組因此會換行而不是撐破 panel。 */
+  .panel h2, .panel h3 { flex-wrap: wrap; }
+
+  /* 任何漏網的寬元素最後一道防線：不准超出容器 */
+  .panel img, .panel pre, .panel table { max-width: 100%; }
+  .panel pre { white-space: pre-wrap; word-break: break-word; }
+}
+
+/* (2) 卡片式清單 —— 取代手機上的寬表格 */
+.mobile-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mcard {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.mcard.is-signal { border-color: rgba(240, 180, 41, 0.5); background: rgba(240, 180, 41, 0.07); }
+
+/* 第一行：代號 + 名稱 靠左，價格/漲跌 靠右 */
+.mcard-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.mcard-code { font-weight: 600; font-size: 15px; }
+.mcard-name { color: var(--muted); font-size: 13px; }
+.mcard-price { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; }
+.mcard-price .val { font-size: 15px; font-weight: 600; }
+.mcard-price .chg { font-size: 12px; margin-left: 6px; }
+
+/* 指標列：label 在上、value 在下，四欄自動排 */
+.mcard-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 6px 10px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.mcard-metric { min-width: 0; }
+.mcard-metric .k { display: block; color: var(--muted); font-size: 10px; margin-bottom: 1px; }
+.mcard-metric .v { font-size: 13px; font-variant-numeric: tabular-nums; }
+
+/* badge / tag 橫排，允許換行 */
+.mcard-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+/* 展開更多欄位 */
+.mcard-more {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.mcard-more-toggle {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 12px;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* 寬比較表：橫捲時凍結第一欄（代號/名稱），不然滑到右邊就不知道自己在看哪一列。
+   用在「同業擂台」(13 欄) 與「ETL 歷史」(11 欄) 這種欄多且必須橫向比較的表 ——
+   它們不適合改成卡片（卡片會毀掉橫向比較的意義），所以改善橫捲體驗才是對的解法。 */
+.table-scroll.sticky-first table th:first-child,
+.table-scroll.sticky-first table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--panel);
+}
+.table-scroll.sticky-first table tbody tr:hover td:first-child { background: var(--panel-2); }
+/* 凍結欄需要一條右邊界，否則捲動時跟後面的欄黏在一起看不出分界 */
+.table-scroll.sticky-first table th:first-child::after,
+.table-scroll.sticky-first table td:first-child::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}

@@ -1,0 +1,47 @@
+# venv
+.venv/
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local data / generated artifacts
+data/stocks.db
+data/stocks.db-journal
+data/backtest.db
+data/backtest.db-journal
+data/*.bk
+data/*.bk-*
+data/*.db.bk*
+data/logs/
+data/.finmind_calls.json
+data/conference_pdfs/
+data/_pre_upgrade_backup/
+charts/
+watchlist.txt.migrated
+
+# Env
+.env
+.env.local
+web/.env
+web/.env.local
+web/.env.production
+web/.env.production.local
+
+# Editor
+.obsidian/
+
+# Frontend
+web/node_modules/
+web/dist/
+web/tsconfig.tsbuildinfo
+
+# Wrangler / Cloudflare local state
+.wrangler/
+
+# Claude Code per-project state（agent session lockfiles 等）
+.claude/

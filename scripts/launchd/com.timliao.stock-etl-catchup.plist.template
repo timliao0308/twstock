@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.timliao.stock-etl-catchup</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>{{PROJECT_ROOT}}/scripts/run_catchup.sh</string>
+    </array>
+
+    <!-- 開機 / load 時跑一次：把被重開機打斷、launchd 不會自動補的批次接回。
+         run_catchup.sh 內建 freshness guard（當天 EOD 已完成就立刻跳過），
+         所以即使每次開機都觸發也不會重複打 FinMind / 重跑 prices。
+         不設 KeepAlive —— 這是 one-shot 補跑，不是常駐服務。 -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- 避免 install 反覆 unload/load 時短時間內重跑 -->
+    <key>ThrottleInterval</key>
+    <integer>60</integer>
+
+    <key>WorkingDirectory</key>
+    <string>{{PROJECT_ROOT}}</string>
+
+    <key>StandardOutPath</key>
+    <string>{{PROJECT_ROOT}}/data/logs/launchd-etl-catchup.out</string>
+    <key>StandardErrorPath</key>
+    <string>{{PROJECT_ROOT}}/data/logs/launchd-etl-catchup.err</string>
+</dict>
+</plist>

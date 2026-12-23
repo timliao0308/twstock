@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.timliao.stock-etl-monthly</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>{{PROJECT_ROOT}}/scripts/run_monthly_fundamentals.sh</string>
+    </array>
+
+    <!-- 每週一 + 每週四 19:00（與 daily ETL 18:30 錯開 30 分鐘避免衝撞 FinMind quota）。
+         2026-05-23 從「每月 11+25 號」改成「每週 ×2」：
+         季報截止日 Q1 5/15 / Q2 8/14 / Q3 11/14 / Q4 3/31 不確定何時 FinMind 入庫，
+         密集跑可把最壞 lag 從 30 天壓到 3-4 天。FinMind quota 用量 ~4 倍但仍 < hourly cap。
+         monthly label 保留向後相容，實質已週度排程。 -->
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict>
+            <key>Weekday</key><integer>1</integer>
+            <key>Hour</key><integer>19</integer>
+            <key>Minute</key><integer>0</integer>
+        </dict>
+        <dict>
+            <key>Weekday</key><integer>4</integer>
+            <key>Hour</key><integer>19</integer>
+            <key>Minute</key><integer>0</integer>
+        </dict>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>{{PROJECT_ROOT}}</string>
+
+    <key>StandardOutPath</key>
+    <string>{{PROJECT_ROOT}}/data/logs/launchd-etl-monthly.out</string>
+    <key>StandardErrorPath</key>
+    <string>{{PROJECT_ROOT}}/data/logs/launchd-etl-monthly.err</string>
+</dict>
+</plist>
